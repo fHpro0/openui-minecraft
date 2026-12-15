@@ -14,6 +14,10 @@ Players aim with the crosshair and click. No mod. No resource pack.
 ![Spec fixtures 59 of 59](https://img.shields.io/badge/spec_fixtures-59_%2F_59-3c8527)
 ![Interaction replays 12 of 12](https://img.shields.io/badge/interaction_replays-12_%2F_12-3c8527)
 
+<a href="https://www.burnthechat.com/leaderboard/?project=d80cbcf2-aaee-499f-beb1-f151a0f652da&amp;utm_source=copy&amp;utm_medium=social&amp;utm_campaign=burn_the_chat&amp;utm_content=d80cbcf2-aaee-499f-beb1-f151a0f652da"><img src="https://img.shields.io/badge/%F0%9F%94%A5_Vote_for_this_build-on_Burn_The_Chat-e2241b?style=for-the-badge&labelColor=140d0a" height="44" alt="Vote for this build on Burn The Chat"></a>
+&nbsp;
+<a href="https://github.com/fHpro0/openui-minecraft/releases/latest/download/OpenUI.jar"><img src="https://img.shields.io/badge/Download-OpenUI.jar-3c8527?style=for-the-badge&labelColor=140d0a" height="44" alt="Download OpenUI.jar"></a>
+
 [**Try it in 2 minutes**](#see-it-in-2-minutes) · [How it works](#how-it-works) · [Spec coverage](#spec-coverage) · [Use it on your server](#use-it-on-your-own-server) · [Themes](#themes) · [For the judges](#for-the-judges)
 
 <img src="docs/img/themes.png" width="880" alt="The same Control Room dashboard on an NPC's wall four times: cyberpunk with neon outlines on dark glass, vanilla with gray beveled Minecraft panels, medieval with parchment on oak, and burn with cream stickers on ember red">
