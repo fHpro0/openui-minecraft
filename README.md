@@ -97,6 +97,10 @@ Built for the *Burn The Chat* OpenUI Buildathon, Renderer track.
 
 ## See it in 2 minutes
 
+Just want the plugin? **[Download OpenUI.jar](https://github.com/fHpro0/openui-minecraft/releases/latest/download/OpenUI.jar)**,
+drop it into `plugins/` and start your Paper server: see [Install](#install).
+To try everything with one command instead:
+
 You need **JDK 25** (Gradle finds an installed one, or set `OUI_JDK` to its folder) and a vanilla
 Minecraft **26.3** client.
 
@@ -304,18 +308,26 @@ implementation on a larger set of programs. That comparison is not part of this 
 |---|---|
 | Server | **Paper**, built against the 1.21.11 API, developed and tested on **26.3**. `plugin.yml` declares Folia support, and all scheduling goes through the region schedulers. |
 | Players | Any vanilla Java client that can join the server. No mod, no resource pack. |
-| Build | **JDK 25** (Gradle finds an installed one, or set `OUI_JDK`). The plugin is Java 21 bytecode. |
+| Java | The server needs Java 21 or newer (whatever your Paper version asks for). |
 
-```bash
-./gradlew :plugin:shadowJar        # -> plugin/build/libs/OpenUI.jar
-```
+**[Download OpenUI.jar](https://github.com/fHpro0/openui-minecraft/releases/latest/download/OpenUI.jar)**
+(the ready-built plugin from the [latest release](https://github.com/fHpro0/openui-minecraft/releases/latest)).
 
-1. Copy `plugin/build/libs/OpenUI.jar` into your server's `plugins/` folder. OpenUI needs no
-   other plugin; the demo plugin is optional.
+1. Put `OpenUI.jar` into your server's `plugins/` folder. OpenUI needs no other plugin. The
+   demo is optional: add
+   [`OpenUIDemo.jar`](https://github.com/fHpro0/openui-minecraft/releases/latest/download/OpenUIDemo.jar)
+   next to it if you want the hub and the three demos.
 2. Start the server. OpenUI creates `plugins/OpenUI/` with `config.yml` and the bundled
    `screens/`, `themes/` and `components/`.
 3. Join. New players get the tutorial once (turn it off with `tutorial.on-join: false`). **F**
    opens the `questlog` screen, and `/oui` opens the `hub` screen.
+
+To build the jar yourself instead you need **JDK 25** (Gradle finds an installed one, or set
+`OUI_JDK`); the plugin is Java 21 bytecode:
+
+```bash
+./gradlew :plugin:shadowJar        # -> plugin/build/libs/OpenUI.jar
+```
 
 On the first start two things are downloaded:
 
