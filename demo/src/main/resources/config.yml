@@ -1,0 +1,84 @@
+# OpenUI demo: a hub (the server's main world) with three demos: the Driftlands (a small skyblock,
+# Lio's ferry), the Control Room (Nova) and the Oracle (Orin).
+
+# Skins of the NPCs: a Minecraft Java player name (they wear that player's skin) or one of the
+# default skins every client has: "default:kai", "default:noor:slim" (steve, alex, ari, efe, kai,
+# makena, noor, sunny, zuri). Empty: OpenUI's npc-skin if set (plugins/OpenUI/config.yml: one
+# name for every NPC), else each NPC's own default look.
+skins:
+  ari: ""
+  lio: ""
+  jade: ""
+  mira: ""
+  bram: ""
+  nova: ""
+  orin: ""
+
+hub:
+  # Where players arrive: "x y z yaw" ("" = the world spawn). In game: /demo here spawn
+  # The defaults fit the Mini Hub map (demo/maps/minihub.zip): the lamp square under the pagoda.
+  # Without the map (nobody can stand here) the demo builds its own plaza at these coordinates,
+  # lifted above any terrain, and moves every hub position by that lift (see plaza: below).
+  spawn: "-3.5 43.5 1.5 200"
+  # Lights up the hub once with invisible light blocks (no mobs at night, nothing changes the
+  # look): every few blocks over the floors and roofs within this radius of the spawn.
+  light-radius: 64
+  # NPCs in the hub. Move one to where you stand: /demo here <id>
+  npcs:
+    # Over its head floats a name tag: name, icon (an item), role and rank. tag: the screen
+    # that draws it (default nametag.oui; hub-tag marks the way to the island for newcomers).
+    ari:
+      screen: hub-guide
+      name: Ari
+      role: Hub guide
+      rank: Host
+      icon: compass
+      tag: hub-tag
+      at: "0.5 43 -1.5 150"
+    lio:
+      screen: ferry
+      name: Lio
+      role: Sky ferry
+      rank: Captain
+      icon: elytra
+      at: "42.5 43 -2.5 90"
+    jade:
+      screen: shop
+      name: Jade
+      role: Emerald trader
+      rank: Lv 30
+      icon: emerald
+      size: 5x3
+      at: "-17.5 43 -6.5 0"
+    nova:
+      screen: control
+      name: Nova
+      role: Control Room
+      rank: Admin
+      icon: comparator
+      size: 5x4
+      at: "-1.5 43 9.5 160"
+    orin:
+      screen: oracle
+      name: Orin
+      role: Oracle
+      rank: AI
+      icon: ender_eye
+      size: 5x3
+      at: "-8.5 43 0.5 240"
+  # The welcome board: "x y z face" of the block it hangs on. In game: look at a wall, /demo board
+  board:
+    at: "-4 45 -5 south"
+    columns: 5
+    rows: 3
+  # The poll board near Nova: every player votes on their own copy. In game: /demo board poll
+  poll:
+    at: "1 44 5 west"
+    columns: 4
+    rows: 2
+  # Spots that differ on the plaza (no map), in the same coordinates as above, without the lift:
+  # "x y z yaw" (spawn, NPCs) or "x y z face" (board, poll). On the plaza, /demo here and
+  # /demo board save here.
+  plaza:
+    lio: "11.5 43 1.5 90"
+    jade: "-10.5 43 6.5 235"

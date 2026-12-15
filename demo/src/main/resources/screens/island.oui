@@ -1,0 +1,14 @@
+# The island menu (F in the Driftlands): live stats, the current quest and upgrades. The game
+# refreshes it while you play, so the numbers move as you mine and harvest.
+$pick = ""
+p = Query("sb_profile", {}, {name: "", coins: 0, level: 1, questNo: 1, questCount: 5, allDone: false, quest: {title: "", icon: "map", story: "", value: 0, max: 1, reward: 0, done: false}, stats: [], upgrades: []})
+up = Mutation("sb_upgrade", {id: $pick})
+q = p.quest
+root = Screen("Island of " + p.name, [overview, quest, upgrades, stats, home, hub, close])
+overview = Card("Your island", [Stat("Island level", p.level, "grass_block", "success"), Stat("Coins", p.coins, "emerald", "gold")], "info")
+quest = Card(p.allDone ? "All quests done" : "Quest " + p.questNo + "/" + p.questCount + ": " + q.title, [Progress(p.allDone ? "Quests" : q.done ? "Done! See Mira" : "Progress", p.allDone ? p.questCount : q.value, p.allDone ? p.questCount : q.max, q.done ? "success" : "info"), Text(p.allDone ? "Mira has taught you everything." : q.done ? "Talk to **Mira** for your **" + q.reward + " coins**." : q.story)], "gold")
+upgrades = Card("Upgrades", @Each(p.upgrades, "u", Button(u.name + " " + u.level + "/" + u.max, Action([@Set($pick, u.id), @Run(up), @Run(p)]), u.affordable ? "primary" : "secondary", u.maxed ? "Maxed out" : u.cost + " coins: " + u.description, u.icon)))
+stats = Card("Stats", [BarChart(@Each(p.stats, "s", Bar(s.label, s.value)))], "muted")
+home = Button("Home", @RunCommand("island"), "secondary", "Back to your island's spawn", "red_bed")
+hub = Button("Hub", @RunCommand("hub"), "secondary", "Fly to the hub", "compass")
+close = Button("Close", @Close())

@@ -1,0 +1,7 @@
+# The sidebar on your island: coins, island level and the current quest, always in view (like a
+# scoreboard). It folds away while a menu or a talk is open; sneak + F puts it away for good.
+p = Query("sb_profile", {}, {coins: 0, level: 1, questNo: 1, questCount: 5, allDone: false, quest: {title: "", icon: "map", value: 0, max: 1, reward: 0, done: false}})
+q = p.quest
+root = Screen("Driftlands", [money, quest], "hud", {anchor: "top-right", width: 2, height: 3})
+money = Stack([Stat("Coins", p.coins, "emerald", "gold"), Stat("Level", p.level, "grass_block", "success")])
+quest = Card(p.allDone ? "All done" : "Quest " + p.questNo + "/" + p.questCount, p.allDone ? [Item("nether_star", "All quests done", "Build, trade, grow")] : [Item(q.icon, q.title, "Reward: " + q.reward + " coins"), Progress(q.done ? "Done! See Mira" : "Progress", q.value, q.max, q.done ? "success" : "info")], "gold")

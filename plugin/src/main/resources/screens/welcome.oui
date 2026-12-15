@@ -1,0 +1,12 @@
+root = Screen("Welcome to OpenUI", [intro, greeting, features, form, hi, status, quest])
+intro = Text("This window is **OpenUI Lang**, painted by the server onto a wall of maps. No client mods, no resource pack. Look at something and click it.")
+greeting = Text($name == "" ? "Tell us your name below." : "Hi " + $name + ", nice " + $color + " choice!", "gold")
+features = Card("What it can do", [List(["Live server data with **Query**", "Inputs, toggles, sliders and selects", "Buttons that run actions and commands", "Streams in while the model writes"])])
+form = Form("hello", [name, color])
+name = Input("name", "Your name", $name, {required: true, maxLength: 16})
+color = Select("color", "Favourite colour", [Option("red", "Red"), Option("green", "Green"), Option("blue", "Blue")], $color)
+hi = Button("Say hi", @Set($greeted, true), "primary")
+status = Button("Server status", @RunCommand("oui open status"))
+quest = Button("Start a quest", @RunCommand("oui play quest"))
+$name = ""
+$color = "green"

@@ -1,0 +1,12 @@
+# Orin the Oracle: generative UI. Type a prompt (click the field, press T) or pick an idea, and
+# the assistant streams a new screen onto this wall. Option assistant: true sends this screen's
+# @ToAssistant clicks to the model. oracle_mode says whether that is a live model or the replay.
+root = Screen("The Oracle", [ideas, ask, intro], null, {assistant: true})
+intro = Card(mode.live ? "Live model" : "Replay mode", [Text(mode.live ? "**" + mode.model + "** writes each screen as you watch." : "Written answers, streamed like a model's. An API key turns on the live model.")], mode.live ? "success" : "muted")
+mode = Query("oracle_mode", {}, {live: false, model: ""})
+ask = Form("prompt", [Input("prompt", "Or describe a screen", null, {required: true, minLength: 4}, false, "a shop for enchanted books"), Button("Build it", @ToAssistant("Build this UI"), "primary", "Streams the answer onto this wall", "blaze_powder")])
+ideas = Grid([dashboard, quiz, shop, contest], 2)
+dashboard = Tile("Dashboard", "spyglass", "Live data", @ToAssistant("A live dashboard of the server: who is online, their health and ping, and the TPS"), "primary")
+quiz = Tile("Mob quiz", "zombie_head", "3 questions", @ToAssistant("A quiz about Minecraft mobs with 3 questions"))
+shop = Tile("Trading post", "emerald", "Buy supplies", @ToAssistant("A trading post where I can buy supplies with my coins"))
+contest = Tile("Sign-up form", "golden_pickaxe", "Checked input", @ToAssistant("A sign-up form for a build contest, with checks on what I type"))

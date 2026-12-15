@@ -1,0 +1,9 @@
+root = Screen("Who needs help? (replay)", [hurt, others, dashboard])
+$target = ""
+hurt = Card(@Count(weak) == 0 ? "Nobody is hurt" : @Count(weak) + " below 10 health", [Text(@Count(weak) == 0 ? "Everyone online has 10 health or more. :heart:" : "Weakest first. Teleporting needs the permission openui.teleport.", @Count(weak) == 0 ? "success" : "muted"), @Each(weak, "p", Card(p.name, [Head(p.name, p.health + " hp, level " + p.level + ", in " + p.world), Button("Teleport to " + p.name, Action([@Set($target, p.name), @Run(tp)]), "danger", "Go and help", "ender_pearl")], "danger"))], "danger")
+weak = @Filter(sorted, "health", "<", 10)
+sorted = @Sort(list.players, "health", "asc")
+list = Query("players", {}, {count: 0, players: []}, 5)
+tp = Mutation("teleport", {player: $target})
+others = Card("Everyone online", [Text((@Count(list.players) - @Count(weak)) + " of " + @Count(list.players) + " players are fine.", "success"), BarChart(@Each(sorted, "p", Bar(p.name, p.health, p.health < 10 ? "danger" : "success")), "hp")], "success")
+dashboard = Button("Back to the dashboard", @ToAssistant("A live dashboard of the server: who is online, their health and ping, and the TPS"), "secondary", null, "spyglass")

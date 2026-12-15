@@ -1,0 +1,10 @@
+root = Screen("Trading post (replay)", $pick == "" ? [purse, goods] : [purse, deal, buy, back])
+$pick = ""
+purse = Card("Your purse", [Stat("Coins", m.coins, "emerald", "gold"), Text("Earn coins by selling to Bram in the Driftlands. Pick something to look at it.", "muted")], "gold")
+m = Query("sb_market", {}, {coins: 0, buy: [], offers: {}})
+goods = Grid(@Each(m.buy, "b", Tile(b.count + " " + b.name, b.id, b.price + " coins", @Set($pick, b.id), b.affordable ? "primary" : "secondary")), 3)
+o = m.offers[$pick]
+deal = Card(o.count + " " + o.name, [Item(o.id, o.name, o.info, o.count), Stat("Price", o.price + " coins", "emerald", o.affordable ? "success" : "danger"), Progress("Your coins toward it", m.coins, o.price, o.affordable ? "success" : "warning")], o.affordable ? "success" : "muted")
+buy = Button(o.affordable ? "Buy for " + o.price + " coins" : "Not enough coins", o.affordable ? Action([@Run(purchase), @Run(m), @Set($pick, "")]) : @Sound("entity.villager.no"), o.affordable ? "primary" : "secondary", null, "emerald")
+purchase = Mutation("sb_buy", {item: $pick})
+back = Button("Back to the goods", @Set($pick, ""), "secondary", null, "chest")

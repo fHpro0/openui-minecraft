@@ -1,0 +1,8 @@
+# Built from the custom components in plugins/OpenUI/components (QuestCard.oui, Banner.oui).
+root = Screen("Quest Log", [news, q1, q2, q3, q4, close])
+news = Banner("Double XP weekend", "Every quest pays twice until Sunday", "experience_bottle", "gold")
+q1 = QuestCard("Gather 64 oak logs", "iron_axe", 41, 64)
+q2 = QuestCard("Find a diamond", "diamond", 1, 1)
+q3 = QuestCard("Tame a wolf", "bone", 0, 1, "info")
+q4 = QuestCard("Slay the dragon", "elytra", 2, 5, "danger")
+close = Button("Close", @Close())

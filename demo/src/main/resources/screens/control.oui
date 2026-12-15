@@ -1,0 +1,57 @@
+# The Control Room (Nova's wall): what a server owner runs on OpenUI. Four tabs in the bottom bar.
+# Live and Players refresh by themselves while they are shown (the 4th argument of Query). The
+# announcement form and the world controls are for admins: the tools check the permission, and
+# the screen asks cr_feed whether to show them. The poll is shared: a vote updates every copy.
+$tab = "live"
+# The look of this wall: the same program in four themes, one click apart (Screen option "theme").
+$look = "cyberpunk"
+$title = ""
+$text = ""
+$icon = "bell"
+$opt = -1
+$q = ""
+$a = ""
+$b = ""
+$c = ""
+root = Screen("Control Room", [page, liveTab, playersTab, newsTab, pollTab, lookBtn], "page", {width: 5, height: 4, theme: $look})
+page = $tab == "live" ? [health, chart, worlds] : $tab == "players" ? [who, pings, table] : $tab == "news" ? (feed.admin ? [compose, recent, weather] : [locked, recent]) : $tab == "newpoll" ? [ask, answers] : (poll.admin ? [results, ballot, manage] : [results, ballot])
+
+live = Query("cr_live", {on: $tab == "live"}, {tps: 20, tpsTone: "success", mspt: 0, msptTone: "success", memUsed: 0, memMax: 0, memPct: 0, online: 0, max: 0, uptime: "", worlds: [], history: []}, $tab == "live" ? 2 : 0)
+pl = Query("cr_players", {on: $tab == "players"}, {count: 0, max: 0, avgPing: 0, players: []}, $tab == "players" ? 3 : 0)
+feed = Query("cr_feed", {}, {admin: false, empty: true, items: []})
+poll = Query("cr_poll", {}, {question: "", total: 0, voted: false, mine: "", admin: false, options: []})
+w = Query("world", {}, {isDay: true, weather: "clear"})
+send = Mutation("cr_broadcast", {title: $title, text: $text, icon: $icon})
+vote = Mutation("cr_vote", {option: $opt})
+newPoll = Mutation("cr_poll_new", {question: $q, a: $a, b: $b, c: $c})
+clearVotes = Mutation("cr_poll_reset", {})
+setDay = Mutation("setTime", {time: "day"})
+setNight = Mutation("setTime", {time: "night"})
+setClear = Mutation("setWeather", {weather: "clear"})
+setRain = Mutation("setWeather", {weather: "rain"})
+
+liveTab = Button("Live", @Set($tab, "live"), $tab == "live" ? "primary" : "secondary", "Server health, refreshes by itself", "comparator")
+playersTab = Button("Players", @Set($tab, "players"), $tab == "players" ? "primary" : "secondary", "Who is online", "player_head")
+newsTab = Button("News", @Set($tab, "news"), $tab == "news" ? "primary" : "secondary", "Announce something to everyone", "bell")
+pollTab = Button("Poll", @Set($tab, "poll"), $tab == "poll" || $tab == "newpoll" ? "primary" : "secondary", "Vote and see the result live", "writable_book")
+lookBtn = Button("Look", @Set($look, $look == "cyberpunk" ? "vanilla" : $look == "vanilla" ? "medieval" : $look == "medieval" ? "burn" : "cyberpunk"), "secondary", "Now " + $look + ". Click for the next theme: the same program, drawn differently", "painting")
+
+health = Card("Server health", [Stat("TPS", live.tps + " / 20", "redstone", live.tpsTone), Stat("Tick time", live.mspt + " ms", "repeater", live.msptTone), Stat("Online", live.online + " / " + live.max, "name_tag", "info"), Stat("Uptime", live.uptime, "clock", "gold"), Progress("Memory " + live.memUsed + " / " + live.memMax + " MB", live.memPct, 100, live.memPct < 80 ? "success" : "warning")], live.tpsTone)
+chart = Card("Tick time", [BarChart(@Each(live.history, "h", Bar(h.label, h.ms, h.tone)), "ms")])
+worlds = Table([Col("World", live.worlds.name), Col("Players", live.worlds.players), Col("Entities", live.worlds.entities), Col("Loaded chunks", live.worlds.chunks)])
+
+who = Card("Online: " + pl.count + " / " + pl.max, @Each(pl.players, "p", Head(p.name, p.name + " · " + p.world)), "gold")
+pings = Card("Ping, average " + pl.avgPing + " ms", [BarChart(@Each(pl.players, "p", Bar(p.name, p.ping, p.ping < 100 ? "success" : "danger")), "ms")], "info")
+table = Table([Col("Player", pl.players.name), Col("World", pl.players.world), Col("Ping", pl.players.ping), Col("Health", pl.players.health), Col("Game mode", pl.players.mode)])
+
+compose = Card("Announce to everyone", [Form("broadcast", [Input("title", "Headline", $title, {required: true, maxLength: 32}, false, "Event at the arena!"), Input("text", "Message", $text, {maxLength: 120}, false, "Optional details"), Select("icon", "Icon", [Option("bell", "Notice", "bell"), Option("cake", "Party", "cake"), Option("diamond", "Event", "diamond"), Option("tnt", "Warning", "tnt")], $icon), Button("Send to everyone", Action([@Run(send), @Run(feed), @Reset($title, $text)]), "primary", "A pop-up for every player online", "bell")])], "gold")
+recent = Card("Recent announcements", feed.empty ? [Text("Nothing announced yet.", "muted")] : @Each(feed.items, "n", Text(":" + n.icon + ": **" + n.title + "** " + n.text + " *" + n.by + ", " + n.ago + "*")), "info")
+locked = Card("For admins", [Text("Announcements and world controls need the **openui.admin** permission. You can read what admins sent, and vote in the poll."), Button("Go to the poll", @Set($tab, "poll"), "primary", null, "writable_book")], "muted")
+weather = Card("World: " + (w.isDay ? "day" : "night") + ", " + w.weather, [Button("Day", Action([@Run(setDay), @Run(w)]), "secondary", null, "sunflower"), Button("Night", Action([@Run(setNight), @Run(w)]), "secondary", null, "black_dye"), Button("Clear", Action([@Run(setClear), @Run(w)]), "secondary", null, "light_blue_dye"), Button("Rain", Action([@Run(setRain), @Run(w)]), "secondary", null, "water_bucket")], "muted")
+
+results = Card("Results", [Text("**" + poll.question + "**"), BarChart(@Each(poll.options, "o", Bar(o.label + (o.mine ? "  ✔" : ""), o.votes, o.mine ? "success" : "info"))), Text(poll.voted ? "You voted **" + poll.mine + "**. Everyone sees these bars move." : "Vote on the right. " + poll.total + (poll.total == 1 ? " vote" : " votes") + " so far.", "muted")], "gold")
+ballot = Card("Your vote", @Each(poll.options, "o", Button(o.label, Action([@Set($opt, o.id), @Run(vote), @Run(poll)]), o.mine ? "primary" : "secondary", o.pct + "% so far", o.mine ? "lime_dye" : "paper")), "info")
+manage = Card("Admin", [Button("New question", @Set($tab, "newpoll"), "secondary", "Ask something else", "writable_book"), Button("Clear all votes", Action([@Run(clearVotes), @Run(poll)]), "danger", "Everyone votes again", "barrier")], "muted")
+
+ask = Card("A new question", [Input("question", "Question", $q, {required: true, maxLength: 60}, false, "Which event this weekend?"), Text("Click a field, press **T** and type in chat. Starting replaces the poll for everyone and clears the votes.", "muted")], "gold")
+answers = Card("Answers", [Input("a", "Answer 1", $a, {required: true, maxLength: 24}), Input("b", "Answer 2", $b, {required: true, maxLength: 24}), Input("c", "Answer 3 (optional)", $c, {maxLength: 24}), Button("Start the poll", Action([@Run(newPoll), @Run(poll), @Reset($q, $a, $b, $c), @Set($tab, "poll")]), "primary", "Clears all votes", "writable_book")], "info")

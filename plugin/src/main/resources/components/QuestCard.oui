@@ -1,0 +1,9 @@
+# A quest with its reward and progress; tone "gold" while active, "muted" when done.
+# Example of a template component: the $variables are its props (with defaults), root is
+# what it draws. Use it in any screen (or let the AI use it): QuestCard("Slay the dragon", "elytra", 2, 5)
+$title = "A new quest"
+$reward = "diamond"
+$value = 0
+$max = 3
+$tone = "gold"
+root = Card($title, [Item($reward, "Reward", $value >= $max ? "Claimed" : "Finish the quest to claim it"), Progress($value >= $max ? "Done" : "Progress", $value, $max, $value >= $max ? "success" : "info")], $value >= $max ? "muted" : $tone)

@@ -1,0 +1,16 @@
+# The welcome board in the hub: what this is, and the three demos. Everyone near it sees their own
+# copy, and a click changes only that copy. A demo tile shows what it is and where to find it;
+# "Open it here" puts the screen on this board for this player (Close comes back here).
+$pick = ""
+me = Query("me", {}, {name: "Player"})
+root = Screen("Welcome", $pick == "" ? [intro, demos, hint] : [what, where, actions, back], null, {theme: "vanilla"})
+intro = Card("Hi " + me.name, [Text("Every wall here is **OpenUI Lang**, a language for UI, drawn by the server. No mod, no resource pack: **look** at something and **click** it.")], "gold")
+demos = Grid([Tile("Driftlands", "elytra", "A game", @Set($pick, "island"), "primary", "Quests, a shop, a HUD"), Tile("Control Room", "comparator", "Run a server", @Set($pick, "control"), "primary", "Live stats, alerts, a poll"), Tile("The Oracle", "ender_eye", "AI builds UI", @Set($pick, "oracle"), "primary", "Watch a model write a screen")], 3)
+hint = Text("Pick a demo to see what it shows and who takes you there. Each one wears its own **theme**: this board is vanilla, the Driftlands medieval, the Control Room cyberpunk. **F** opens your own menu anywhere.", "muted")
+
+info = {island: {title: "Driftlands: a game", what: "Your own sky island: **quests** from Mira, a **merchant** with a tile shop, an island menu on **F** and a **HUD** sidebar. Name tags show your quest live.", npc: "Captain Lio", role: "Sky ferry, at the east dock", icon: "elytra", where: "He flies you there. Or go now, the island is built on your first visit."}, control: {title: "Control Room: run a server", what: "What an owner gets: **live** server health that refreshes itself, the players online, **announcements** as pop-ups for everyone and a **poll** all players share.", npc: "Nova", role: "Behind you, on the right", icon: "comparator", where: "Her poll board hangs beside her: vote next to a friend and watch both copies move."}, oracle: {title: "The Oracle: AI builds UI", what: "Ask for a screen and watch a model **write OpenUI Lang**: the wall fills in while it streams, and the buttons it makes really work.", npc: "Orin", role: "Left of this board", icon: "ender_eye", where: "Tell him what you want to see. He answers with a screen."}}
+d = info[$pick]
+what = Card("What it is", [Text("**" + d.title + "**"), Text(d.what)], "gold")
+where = Card("Where to go", [Item(d.icon, d.npc, d.role), Text(d.where)], "info")
+actions = $pick == "island" ? [Button("Fly to my island", @RunCommand("island"), "primary", "Built on your first visit", "elytra"), Button("Meet Lio", @RunCommand("hub lio"), "secondary", "Takes you to him", "compass")] : $pick == "control" ? [Button("Open it here", @Open("control"), "primary", "On this board, only for you", "comparator"), Button("Meet Nova", @RunCommand("hub nova"), "secondary", "Takes you to her", "compass")] : [Button("Meet Orin", @RunCommand("hub orin"), "primary", "Takes you to him", "ender_eye")]
+back = Button("All demos", @Set($pick, ""), "secondary", null, "arrow")

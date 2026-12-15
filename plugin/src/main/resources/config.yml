@@ -1,0 +1,103 @@
+# OpenUI assistant (/oui ask and the terminal board). Credentials: set anthropic-api-key here, or
+# leave it empty to use the ANTHROPIC_API_KEY environment variable on this machine.
+anthropic-api-key: ""
+model: "claude-opus-5-5"
+# low | medium | high: lower is faster, which matters while players watch the UI stream in.
+effort: "low"
+max-tokens: 8000
+
+# Screens are painted on walls of maps: no client mod, no resource pack.
+map-screen:
+  # Size of personal walls in maps (blocks); each map is 128x128 pixels. 5x3 = 640x384 pixels.
+  columns: 5
+  rows: 3
+  # Blocks between the player and a personal wall (at least; a big wall opens farther away).
+  # With the displays renderer it opens where the player looks, at any angle, facing them; if a
+  # block or someone is in the way it comes closer (and smaller, so it looks the same). F again,
+  # its close button, looking away or walking away closes it.
+  distance: 3
+  # Blocks per map (128 pixels) of a personal wall with the displays renderer. A screen can pick
+  # its own size: Screen(..., {width: 8, height: 5, scale: 1.2}).
+  scale: 0.7
+  # How big text is on personal menus and NPC speech bubbles: 1 is about 1.1 degrees of the view
+  # for a line (a bit bigger than chat at GUI scale 2). Menus keep their place in the view, so
+  # bigger text means fewer things per page. Each player can pick small/normal/large in settings.
+  text-size: 1.0
+  # Boards zoom in (bigger text) as far as their content still fits on one page, up to this.
+  max-zoom: 1.4
+  # The look: a file in plugins/OpenUI/themes/ (burn, medieval, or your own copy). /oui theme switches live.
+  theme: burn
+  # Fetch the official client jar matching the server version once from Mojang (for the
+  # Minecraft font, item icons and textures). Off: a system font and no icons.
+  download-client-assets: true
+
+# How walls are drawn:
+#   displays: text/item/block display entities. Exact colors, translucency, crisp text, 3D items,
+#             smooth motion. Needs a 1.19.4+ client (any vanilla client).
+#   maps:     maps in item frames. Works everywhere, ~240 colors (dithered), one big image.
+# /oui renderer displays|maps switches live.
+renderer: displays
+
+# Press F (swap hands) anywhere: opens this screen on your personal wall, or closes the wall.
+# "" turns the key back into the normal swap-hands key.
+hotkey-screen: questlog
+
+# Chat commands that open a screen on the personal wall: /quests, /menu, ...
+shortcuts:
+  quests: questlog
+  menu: hub
+  shop: shop
+  settings: oui-settings
+  tutorial: oui-tutorial
+
+# Every player's own settings (saved with the player): the gear button at the top of every menu
+# opens this screen (also /oui settings). It has a setup check: each module, whether it works
+# here, and what to do if not. "" hides the gear.
+player-settings: oui-settings
+# What a new player starts with (they change it in their settings).
+player-defaults:
+  size: normal      # small | normal | large: how big text is on menus and bubbles
+  sidebar: auto     # auto (pops up a few seconds when it changes) | "on" | "off"
+  side: right       # right | left: where the sidebar sits
+  toasts: "7"       # "4" | "7" | "12": seconds a pop-up stays
+  typing: "on"      # "on" | "off": characters' text types out
+  sounds: "on"      # "on" | "off": clicks, page turns, talking blips
+
+# The walkthrough a new player gets once, a moment after joining (/oui tutorial any time;
+# /oui tutorial <player> reset shows it on their next join again).
+tutorial:
+  on-join: true
+  delay-seconds: 4
+  screen: oui-tutorial
+
+# Optional per-world F screens, e.g. an island menu in a skyblock world:
+# hotkey-screens:
+#   skyblock: island
+
+# NPCs: any entity with the scoreboard tag "oui:<screen>" opens that screen over its head when
+# clicked (look at it and run /oui tag shop, or spawn one: /oui npc shop Shopkeeper skin:<player>).
+# Extra tags: "oui-size:5x3" (wall size), "oui-voice:entity.villager.ambient" (its voice),
+# "oui-tag:<screen>" (its name tag, default nametag.oui), "oui-rank:Captain" (a rank on it).
+# A screen can show who talks: Query("npc", {}, {name: "", role: "", rank: "", icon: "", skin: ""})
+# and the Dialog and Nameplate components. Name tags are drawn per player with the display
+# renderer (they can show that player's quest state); the maps renderer shows plain ones.
+# Skin of player-shaped NPCs (a Minecraft Java player name) when /oui npc gives none.
+npc-skin: ""
+# Size of the wall an NPC opens, in maps (128 pixels each). scale: blocks per map for the
+# display renderer, where the wall floats over the NPC (smaller keeps it in view up close).
+npc-wall:
+  columns: 4
+  rows: 2
+  scale: 0.75
+  # While talking, the bubble floats between the NPC and the player, this far from their eyes
+  # (blocks); walking this far from the NPC ends the talk.
+  distance: 2.0
+  close-distance: 6
+
+# Each screen can set its own: Screen(title, children, style, {width: 5, height: 4, zoom: 1.2,
+# scale: 0.9, distance: 3, closeDistance: 8}).
+
+# Heads-up panels (displays renderer): /oui hud <screen> keeps a screen on a player's own screen,
+# like a scoreboard (top right by default; Screen(..., "hud", {anchor: "left"})). Sneak + F or
+# /oui hud toggle puts it away and brings it back; it folds away while a menu or talk is open.
+# Toasts (/oui toast, the Toast action, or the API) pop up for a few seconds, never under the hand.

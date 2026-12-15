@@ -1,0 +1,6 @@
+root = Screen("Server rules (replay)", [rules, agree, accept])
+$agree = false
+rules = Card("Five rules", [List(["Be kind in chat: no insults, no spam.", "Don't grief or steal. Build your own.", "No cheats, x-ray or duping.", "Keep farms small enough not to lag.", "Help new players find their way."], true)], "gold")
+agree = Card("Your turn", [Text("**" + srv.online + "** players are online right now, and all of them play by these rules."), Checkbox("agree", "I have read the rules", $agree), Text($agree ? "Thanks! Now press Accept." : "Tick the box to go on.", $agree ? "success" : "muted")], "info")
+srv = Query("server", {}, {online: 0})
+accept = $agree ? Button("Accept the rules", @ToAssistant("I accept the server rules"), "primary", "Tell the Oracle", "lime_dye") : Button("Accept the rules", @Sound("entity.villager.no"), "secondary", "Tick the box first", "gray_dye")

@@ -1,0 +1,9 @@
+# Captain Lio's ferry between the hub and the Driftlands. The same screen at both docks: it asks
+# the game where the player is (Query sb_profile) and offers the other side.
+npc = Query("npc", {}, {name: "Lio", skin: ""})
+p = Query("sb_profile", {}, {where: "hub", hasIsland: false})
+home = p.where == "island"
+text = home ? "Done for today? I can fly you back to the hub. Your island stays just as you leave it." : p.hasIsland ? "Back to the Driftlands? Your island is right where you left it." : "Ever wanted a sky island of your own? Hop on! In the Driftlands an island is waiting with your name on it."
+go = home ? Button("Fly to the hub", @RunCommand("hub"), "primary", null, "compass") : Button(p.hasIsland ? "Fly to my island" : "Give me an island!", @RunCommand("island"), "primary", null, "elytra")
+root = Screen("Ferry", [talk], "bubble")
+talk = Dialog(npc.name, text, [go, Button("Not now", @Close(), "secondary")], npc.skin)

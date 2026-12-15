@@ -1,0 +1,10 @@
+# Ari, the hub guide: a short tour of the three demos in an NPC dialog. Each answer sets $page; the
+# text types itself out. The last page takes the player straight to the demo they pick.
+$page = 0
+npc = Query("npc", {}, {name: "Ari", skin: ""})
+me = Query("me", {}, {name: "traveler"})
+lines = ["Hi " + me.name + "! Every wall here is **OpenUI Lang**, drawn by the server: no mod, no resource pack. You **look** and **click**, and type in chat.", "There are three demos. **The Driftlands** is a game: your own sky island with quests, a merchant and a HUD. **Captain Lio** at the east dock flies you there.", "**The Control Room** is for running a server: live stats, players, alerts to everyone and a poll all players share. **Nova** runs it, behind the spawn, with a poll board beside her.", "**The Oracle** builds UI with AI while you watch. Ask **Orin**, left of the welcome board, and the wall writes itself.", "Press **F** anywhere for your own menu. Where do you want to start?"]
+last = $page >= 4
+pick = [Button("The Driftlands", @RunCommand("island"), "primary", null, "elytra"), Button("Control Room", @RunCommand("hub nova"), "primary", null, "comparator"), Button("The Oracle", @RunCommand("hub orin"), "primary", null, "ender_eye"), Button("Bye!", @Close(), "secondary")]
+root = Screen("Hub guide", [talk], "bubble", {theme: "vanilla"})
+talk = Dialog(npc.name, lines[$page], last ? pick : [Button("Tell me more", @Set($page, $page + 1), "primary"), Button("Bye!", @Close(), "secondary")], npc.skin)

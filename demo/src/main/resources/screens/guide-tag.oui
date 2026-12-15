@@ -1,0 +1,8 @@
+# Mira's name tag: like every NPC's (nametag.oui), but it knows the player's quest. "!" while she
+# has something new to say, "?" while a reward waits; an open quest shows its progress.
+npc = Query("npc", {}, {name: "Mira", role: "Island guide", rank: "", icon: "writable_book"})
+p = Query("sb_profile", {}, {intro: true, allDone: true, quest: {title: "", value: 0, max: 1, done: false}})
+q = p.quest
+badge = !p.intro ? "!" : p.allDone ? "" : q.done ? "?" : ""
+role = !p.intro || p.allDone ? npc.role : q.done ? "Reward waiting" : q.title + "  " + q.value + "/" + q.max
+root = Screen("", [Nameplate(npc.name, role, npc.rank, badge, npc.icon)], "tag")

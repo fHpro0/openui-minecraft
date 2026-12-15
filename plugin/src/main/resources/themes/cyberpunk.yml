@@ -1,0 +1,91 @@
+# Cyberpunk: a dark glass terminal. Square panels with a thin cyan outline and a hard magenta
+# offset (a glitch), warning-tape yellow for titles, buttons and the ticker, a faint grid.
+# Only the keys that differ from the default (burn) need to be here.
+
+palette:
+  ink: "#05060d"
+  ink2: "#12142b"
+  paper: "#e6faff"
+  paper2: "#9fd8e6"
+  flame: "#ff2a6d"
+  ember: "#7a1fff"
+  gold: "#fcee0a"
+  hot: "#7df9ff"
+  blue: "#05d9e8"
+  green: "#39ff88"
+  smoke: "#7f93b8"
+  ash: "#3a4466"
+
+roles:
+  background: "#d905060d"    # translucent: the world shows through the wall
+  backgroundTop: "#e61a0633"
+  outline: blue
+  shadowColor: flame
+  card: "#0d1024"
+  cardText: paper
+  tile: "#181c3d"
+  field: "#1d2247"
+  fieldText: hot
+  heading: gold
+  muted: smoke
+  success: green
+  warning: gold
+  danger: "#ff5c8a"
+  info: blue
+  goldText: gold
+  link: blue
+  goldCard: "#2b2900"
+  dangerCard: "#3a0a1e"
+  infoCard: "#062c3a"
+  mutedCard: "#0a0c1a"
+  onDark: paper
+  mutedOnDark: paper2
+  successOnDark: green
+  warningOnDark: gold
+  dangerOnDark: "#ff5c8a"
+  infoOnDark: blue
+  goldOnDark: gold
+  linkOnDark: blue
+  primary: gold
+  primaryText: ink
+  secondary: "#181c3d"
+  secondaryText: hot
+  dangerButton: flame
+  dangerText: ink
+  hover: hot
+  accent: flame
+  selected: blue
+  selectedText: ink
+  focus: gold
+  title: gold
+  titleOutline: "#00000000"
+  titleShadow: flame
+  tickerBackground: gold
+  tickerText: ink
+  tooltip: "#f005060d"
+  tooltipText: hot
+
+background:
+  fadeFrom: 0.0
+  fadeTo: 1.0
+  dots: 0
+  grid: 32
+  gridColor: "#2605d9e8"
+
+shape:
+  radius: 0
+  maxRadius: 0
+  stroke: 1
+  shadow: 2
+  wallRadius: 0
+  wallStroke: 2
+  wallShadow: 0
+  titleScale: 3
+  titleExtrude: 2
+  upperCase: true
+
+motifs:
+  ticker: "// {title} // NET ONLINE // OPENUI LANG //"
+  titleIcon: ""
+  flames: ""
+  burn: false

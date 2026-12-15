@@ -1,0 +1,10 @@
+$music = true
+$pvp = false
+$time = "day"
+$render = 12
+root = Screen("OpenUI Hub", [welcome, play, prefs, close])
+me = Query("me", {}, {name: "Player", level: 0, health: 20, food: 20, biome: "plains"})
+welcome = Card("Welcome", [Head(me.name, "Welcome back, " + me.name + "!"), Stat("Level", me.level, "experience_bottle", "success"), Stat("Health", me.health + " / 20", "golden_apple", "danger"), Stat("Hunger", me.food + " / 20", "cooked_beef", "gold"), Stat("Biome", me.biome, "grass_block", "info")], "gold")
+play = Card("Play", [Button("Shop", @RunCommand("oui open shop"), "primary", "Spend your coins", "emerald"), Button("Quest", @RunCommand("oui play quest"), "secondary", "The Lost Mine", "iron_pickaxe"), Button("Dashboard", @RunCommand("oui open status"), "secondary", "Live server stats", "comparator"), Button("Profile", @RunCommand("oui open settings"), "secondary", "Edit your profile", "writable_book")], "info")
+prefs = Card("Preferences", [Checkbox("music", "Music", $music), Checkbox("pvp", "PvP", $pvp), Select("time", "Time of day", [Option("day", "Day", "sunflower"), Option("sunset", "Sunset", "orange_dye"), Option("night", "Night", "black_dye")], $time), Slider("render", "Render distance", 2, 32, 2, $render)], "success")
+close = Button("Close", @Close(), "danger", null, "barrier")

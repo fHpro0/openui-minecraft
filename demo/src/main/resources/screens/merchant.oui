@@ -1,0 +1,29 @@
+# Bram the merchant, in his speech bubble. "Sell or buy?" first. Selling: one big answer per kind
+# of goods you carry (it sells all of it). Buying: his goods as a grid of tiles; a tile opens its
+# detail page (what it is good for, the price, Buy). The screen sets its own size: options.
+# Sell and buy are Mutations; @Run(m) re-reads the market, so coins and goods update at once.
+$pick = ""
+$tab = ""
+$detail = ""
+npc = Query("npc", {}, {name: "Bram", skin: ""})
+m = Query("sb_market", {}, {coins: 0, sell: [], sellable: [], nothing: true, buy: [], offers: {}})
+sell = Mutation("sb_sell", {item: $pick})
+buy = Mutation("sb_buy", {item: $pick})
+coins = m.coins + (m.coins == 1 ? " coin" : " coins")
+o = m.offers[$detail]
+browsing = $tab == "buy" && $detail == ""
+looking = $tab == "buy" && $detail != ""
+root = Screen("Bram's Goods", browsing ? [hello, goods] : looking ? [hello, item] : [hello], "bubble", {width: 5, height: 4})
+hello = Dialog(npc.name, $tab == "sell" ? sellText : browsing ? buyText : looking ? detailText : "Fresh from the sky! Sell me your goods, or buy what your island needs.", $tab == "sell" ? selling : browsing ? buying : looking ? deal : start, npc.skin)
+start = [Button("Sell goods", @Set($tab, "sell"), "primary", null, "wheat"), Button("Buy supplies", @Set($tab, "buy"), "secondary", null, "emerald"), Button("Bye!", @Close(), "secondary")]
+
+sellText = m.nothing ? "You've got nothing I buy yet. Bring me logs, stone, crops or ore!" : "What have you got? I pay on the spot. You carry **" + coins + "**."
+selling = [@Each(m.sellable, "s", Button("Sell " + s.have + " " + s.name + " · " + s.worth + (s.worth == 1 ? " coin" : " coins"), Action([@Set($pick, s.id), @Run(sell), @Run(m)]), "primary", null, s.id)), Button("Buy instead", @Set($tab, "buy"), "secondary", null, "emerald"), Button("Done", @Close(), "secondary")]
+
+buyText = "Everything an island needs. Pick something to look at it. You have **" + coins + "**."
+goods = Grid(@Each(m.buy, "b", Tile(b.name, b.id, b.price + " coins", @Set($detail, b.id), b.affordable ? "primary" : "secondary")))
+buying = [Button("Sell instead", @Set($tab, "sell"), "secondary", null, "wheat"), Button("Done", @Close(), "secondary")]
+
+item = Grid([Tile(o.count + " " + o.name, o.id, o.price + " coins", null, o.affordable ? "primary" : "secondary")], 1)
+detailText = o.info + (o.affordable ? " Yours for **" + o.price + " coins**." : " That's **" + o.price + " coins**, you have " + coins + ".")
+deal = [Button(o.affordable ? "Buy for " + o.price + " coins" : "Not enough coins", o.affordable ? Action([@Set($pick, $detail), @Run(buy), @Run(m)]) : @Sound("entity.villager.no"), o.affordable ? "primary" : "secondary", null, "emerald"), Button("Back to the goods", @Set($detail, ""), "secondary"), Button("Done", @Close(), "secondary")]

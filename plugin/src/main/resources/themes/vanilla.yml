@@ -1,0 +1,88 @@
+# Vanilla: the look of Minecraft's own menus. Gray inventory panels with beveled edges on a
+# dimmed world, sunken slots, stone buttons with white lettering, no ticker and no flames.
+# Only the keys that differ from the default (burn) need to be here.
+
+palette:
+  ink: "#1b1b1b"
+  ink2: "#373737"
+  paper: "#ffffff"
+  paper2: "#c6c6c6"
+  flame: "#ff5555"
+  ember: "#aa0000"
+  gold: "#ffaa00"
+  hot: "#ffffa0"
+  blue: "#5555ff"
+  green: "#55aa22"
+  smoke: "#5a5a5a"
+  ash: "#555555"
+
+roles:
+  background: "#c8101010"    # the dimmed world behind a vanilla menu
+  backgroundTop: "#c8101010"
+  outline: "#000000"
+  shadowColor: "#00000000"
+  card: "#c6c6c6"            # an inventory panel
+  cardText: "#3f3f3f"        # the label color of a container
+  tile: "#b0b0b0"
+  field: "#8b8b8b"           # a slot (sunken)
+  fieldText: "#ffffff"
+  heading: "#3f3f3f"
+  muted: "#5a5a5a"
+  success: "#1e6e1e"
+  warning: "#8a5a00"
+  danger: "#aa0000"
+  info: "#2a2ab4"
+  goldText: "#7a5600"
+  link: "#2a2ab4"
+  goldCard: "#dbc37a"
+  dangerCard: "#d48a8a"
+  infoCard: "#9db4e0"
+  mutedCard: "#373737"
+  onDark: "#ffffff"
+  mutedOnDark: "#c6c6c6"
+  successOnDark: "#55ff55"
+  warningOnDark: "#ffff55"
+  dangerOnDark: "#ff5555"
+  infoOnDark: "#55ffff"
+  goldOnDark: "#ffaa00"
+  linkOnDark: "#55ffff"
+  primary: "#3c8527"         # the green button
+  primaryText: "#ffffff"
+  secondary: "#6f6f6f"       # the stone button
+  secondaryText: "#ffffff"
+  dangerButton: "#a02c2c"
+  dangerText: "#ffffff"
+  hover: "#5f72c8"
+  accent: "#3c8527"
+  selected: "#3c8527"
+  selectedText: "#ffffff"
+  focus: "#ffffff"
+  title: "#ffffff"
+  titleOutline: "#00000000"
+  titleShadow: "#3f3f3f"     # the drop shadow of Minecraft text
+  tooltip: "#f0100010"
+  tooltipText: "#ffffff"
+
+background:
+  fadeFrom: 0.0
+  fadeTo: 1.0
+  dots: 0
+
+shape:
+  radius: 1
+  maxRadius: 2
+  stroke: 1
+  shadow: 0
+  bevel: 2                   # light top-left, dark bottom-right, like every vanilla panel
+  wallRadius: 2
+  wallStroke: 2
+  wallShadow: 0
+  titleScale: 2
+  titleExtrude: 1
+  upperCase: false
+
+motifs:
+  ticker: ""
+  titleIcon: grass_block
+  flames: ""
+  burn: false

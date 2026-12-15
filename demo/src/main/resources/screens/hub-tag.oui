@@ -1,0 +1,4 @@
+# Ari's name tag: a "!" for players who have no island yet (Ari shows them the way).
+npc = Query("npc", {}, {name: "Ari", role: "Hub guide", rank: "", icon: "compass"})
+p = Query("sb_profile", {}, {hasIsland: true})
+root = Screen("", [Nameplate(npc.name, npc.role, npc.rank, p.hasIsland ? "" : "!", npc.icon)], "tag")

@@ -1,0 +1,8 @@
+# The poll board beside Nova. Every player sees their own copy and votes on it; a vote refreshes
+# every copy (the tool calls refresh for everyone), so two players side by side see the bars move.
+$opt = -1
+poll = Query("cr_poll", {}, {question: "", total: 0, voted: false, mine: "", options: []})
+vote = Mutation("cr_vote", {option: $opt})
+root = Screen("Server poll", [results, ballot], null, {theme: "cyberpunk"})
+results = Card("Results", [Text("**" + poll.question + "**"), BarChart(@Each(poll.options, "o", Bar(o.label + (o.mine ? "  ✔" : ""), o.votes, o.mine ? "success" : "info"))), Text(poll.total + (poll.total == 1 ? " vote" : " votes") + ". Live for everyone.", "muted")], "gold")
+ballot = Card("Your vote", @Each(poll.options, "o", Button(o.label, Action([@Set($opt, o.id), @Run(vote), @Run(poll)]), o.mine ? "primary" : "secondary", o.pct + "% so far", o.mine ? "lime_dye" : "paper")), "info")

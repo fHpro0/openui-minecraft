@@ -1,0 +1,5 @@
+root = Screen("Quiz result (replay)", [result, answers, again])
+score = 0
+result = Card(score == 3 ? "Mob master!" : score == 2 ? "Well done" : score == 1 ? "Keep exploring" : "Better luck next time", [Stat("Your score", score + " / 3", score == 3 ? "nether_star" : "book", score >= 2 ? "success" : "warning"), Progress("Correct answers", score, 3, score >= 2 ? "success" : "warning"), Text(score == 3 ? "Perfect. You know your mobs." : "The answers are on the right. Try again?", "muted")], score >= 2 ? "success" : "gold")
+answers = Card("The answers", [Item("creeper_head", "Creeper", "Explodes up close"), Item("bone", "Bones", "Tame a wolf"), Item("ender_pearl", "Enderman", "Drops ender pearls")], "info")
+again = Button("Play again", @ToAssistant("A quiz about Minecraft mobs with 3 questions"), "primary", null, "zombie_head")

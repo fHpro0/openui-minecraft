@@ -1,0 +1,8 @@
+root = Screen("Mob quiz (replay)", $q < 3 ? [question] : [finished, send, again])
+$q = 0
+$score = 0
+question = Card("Question " + ($q + 1) + " of 3", [Progress("Answered", $q, 3, "info"), Item(qs[$q].icon, qs[$q].ask, "Pick one answer"), @Each(qs[$q].options, "o", Button(o, Action([@Sound(o == qs[$q].right ? "entity.experience_orb.pickup" : "entity.villager.no"), @Set($score, o == qs[$q].right ? $score + 1 : $score), @Set($q, $q + 1)]), "secondary"))], "gold")
+qs = [{ask: "Which mob explodes up close?", icon: "creeper_head", options: ["Zombie", "Creeper", "Skeleton"], right: "Creeper"}, {ask: "What tames a wolf?", icon: "bone", options: ["Wheat", "Fish", "Bones"], right: "Bones"}, {ask: "Who drops ender pearls?", icon: "ender_pearl", options: ["Enderman", "Blaze", "Witch"], right: "Enderman"}]
+finished = Card("All answered", [Stat("Your score", $score + " / 3", "nether_star", $score >= 2 ? "success" : "warning"), Progress("Correct", $score, 3, $score >= 2 ? "success" : "warning"), Text("Send your score to the Oracle for your result.", "muted")], "success")
+send = Button("Show my result", @ToAssistant("Quiz finished", {score: $score, of: 3}), "primary", "Asks the Oracle", "nether_star")
+again = Button("Start over", @Reset($q, $score), "secondary")

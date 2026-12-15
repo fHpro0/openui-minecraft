@@ -1,0 +1,21 @@
+# The walkthrough every new player gets once (config tutorial.on-join): seven short steps, each
+# with something to try. Players have to finish it: it follows their view, holds them still while
+# they read (a hit frees them), and F or other menus wait until it is done. The gear on any menu
+# (Your settings) starts it again.
+$step = 0
+$tried = false
+$music = true
+$volume = 60
+finish = Mutation("oui_tutorial", {state: "done"})
+p = Query("oui_prefs", {}, {name: "there", sidebarHere: false})
+steps = [{title: "Welcome, " + p.name + "!", icon: "nether_star", tone: "gold", text: "Everything on these panels is drawn by the server, in plain Minecraft: no mod, no resource pack. One minute, seven steps.", task: "Look at Next below and click it."}, {title: "Look and click", icon: "ender_eye", tone: "info", text: "Your crosshair is your mouse: what you look at lights up, a click presses it. Pages turn with the arrows or the mouse wheel.", task: "Click the middle button."}, {title: "Your menu", icon: "compass", tone: "success", text: "Press F anywhere: your menu opens where you look, at any angle. F again closes it, and so does looking away.", task: "Later: press F to open your menu."}, {title: "Pop-ups", icon: "bell", tone: "warning", text: "News pops up at the bottom right and goes away by itself. Some worlds add a sidebar on the right: sneak + F hides it.", task: "Click Pop-up to see one."}, {title: "Characters", icon: "villager_spawn_egg", tone: "info", text: "Right-click a character with a name tag to talk. They answer in speech bubbles; your answers are buttons.", task: "Walk away to end a talk."}, {title: "Forms", icon: "writable_book", tone: "success", text: "Click a checkbox to tick it, a slider where you want it; the wheel fine-tunes it. Text fields: click, then type in chat.", task: "Switch the music, set the volume."}, {title: "Your settings", icon: "comparator", tone: "gold", text: "The gear on every menu opens your settings: text size, sidebar, pop-ups, sounds, and a setup check of what works.", task: "That is all. Have fun!"}]
+s = steps[$step]
+last = $step == 6
+root = Screen("Tutorial", $step == 5 ? [card, tryForm] : [card], "modal", {width: 4, height: 3, required: true, follow: true, lock: true})
+card = Step(s.title, s.text, s.icon, $step + 1, 7, s.task, s.tone, $step == 0 ? [next] : $step == 1 ? [back, tryClick, next] : $step == 3 ? [back, tryToast, next] : last ? [back, openSettings, next] : [back, next])
+tryClick = Button($tried ? "Nice!" : "Click me", Action([@Set($tried, true), @Sound("entity.experience_orb.pickup")]), $tried ? "primary" : "secondary")
+tryToast = Button("Pop-up", @Toast("Hello!", "This is a pop-up. It goes away by itself.", "bell"), "secondary", "Shows a pop-up bottom right")
+tryForm = Form("try", [Checkbox("music", "Music", $music), Slider("volume", "Volume", 0, 100, 10, $volume)])
+openSettings = Button("Settings", Action([@Run(finish), @Open("oui-settings")]), "secondary", "Text size, sidebar, pop-ups, sounds")
+back = Button("Back", Action([@Set($step, $step - 1), @Set($tried, false)]), "secondary")
+next = last ? Button("Finish", Action([@Run(finish), @Close()]), "primary") : Button("Next", Action([@Set($step, $step + 1), @Set($tried, false)]), "primary")

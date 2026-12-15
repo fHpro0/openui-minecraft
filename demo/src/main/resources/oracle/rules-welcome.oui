@@ -1,0 +1,6 @@
+root = Screen("Welcome aboard (replay)", [thanks, here, next, done])
+thanks = Card("Thank you, " + me.name + "!", [Head(me.name, "Level " + me.level + ", " + me.health + " health"), Text("You accepted the rules. Have fun, and say hi in chat.", "success")], "success")
+me = Query("me", {}, {name: "traveller", level: 0, health: 20, world: "", biome: "", x: 0, y: 0, z: 0})
+here = Card("Where you stand", [Stat("World", me.world, "grass_block", "info"), Stat("Biome", me.biome, "oak_sapling", "success"), Stat("Position", me.x + ", " + me.y + ", " + me.z, "compass", "gold")], "info")
+next = Card("Next steps", [List(["Press **F** for your menu", "Talk to the people around the hub", "Ask the Oracle for any screen"], true)], "muted")
+done = Button("Done", Action([@Toast("Rules accepted", "Welcome to the server!", "lime_dye"), @Close()]), "primary", null, "lime_dye")

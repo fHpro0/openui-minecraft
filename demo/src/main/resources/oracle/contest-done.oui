@@ -1,0 +1,8 @@
+root = Screen("You're in! (replay)", [entry, plan, done])
+team = "Your team"
+theme = "castle"
+size = 1
+plot = 32
+entry = Card("Team " + team, [Text("The Oracle has your entry. (A demo: nothing is stored.)", "success"), Stat("Theme", theme == "farm" ? "Farm" : theme == "ship" ? "Sky ship" : "Castle", theme == "farm" ? "hay_block" : theme == "ship" ? "oak_boat" : "stone_bricks", "gold"), Stat("Builders", size, "player_head", "info"), Stat("Plot", plot + " x " + plot, "grass_block", "success")], "success")
+plan = Card("Your week", [List(["Days 1-2: sketch it", "Days 3-5: build the shell", "Day 6: details and light", "Day 7: judging at the hub"], true), Progress("Days left", 7, 7, "info")], "info")
+done = Button("Done", Action([@Toast("Signed up", "Team " + team + " is in the contest", "golden_pickaxe"), @Close()]), "primary", null, "lime_dye")

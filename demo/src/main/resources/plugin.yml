@@ -1,0 +1,16 @@
+name: OpenUIDemo
+version: '${version}'
+main: dev.oui.demo.DemoPlugin
+api-version: '1.21'
+depend: [OpenUI]
+description: Demo for OpenUI - a hub with three demos (a skyblock game, a server control room, an AI oracle).
+commands:
+  island:
+    description: Fly to your island
+    aliases: [is]
+  hub:
+    description: Back to the hub, or to a hub NPC (/hub nova)
+    aliases: [lobby, spawn]
+  demo:
+    description: Demo admin (setup, reset)
+    permission: openui.admin

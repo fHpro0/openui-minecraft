@@ -1,0 +1,19 @@
+# Your own settings: how menus, the sidebar and pop-ups behave for you (saved with you), and a
+# setup check of every module: what works here, and what to do when something does not. The gear
+# at the top of every menu opens it; so does /oui settings.
+$tab = "look"
+$k = ""
+$v = ""
+p = Query("oui_prefs", {}, {settings: [], modules: [], ok: 0, total: 0, tutorial: "new", name: "you"})
+set = Mutation("oui_pref", {key: $k, value: $v})
+test = Mutation("oui_test", {what: $k})
+root = Screen("Your settings", $tab == "check" ? [summary, checks, tests, lookTab, tour, done] : [intro, prefs, checkTab, tour, done], "page")
+intro = Text("Click a tile to switch it. Everything is saved with you, also after you log out.", "muted")
+prefs = Grid(@Each(p.settings, "s", Tile(s.label, s.icon, s.name, Action([@Set($k, s.key), @Set($v, "next"), @Run(set), @Run(p)]), "secondary", "Click for the next choice")), 3)
+summary = Progress(p.ok == p.total ? "Everything works" : "Works for you", p.ok, p.total, p.ok == p.total ? "success" : "warning")
+checks = Card("Setup check", [@Each(p.modules, "m", Item(m.ok ? m.icon : "barrier", m.name + (m.ok ? "" : " · needs a fix"), m.status + ". " + m.hint))], "info")
+tests = Card("Try it", [Text("Not sure something works? Try it here.", "muted"), Button("Test a pop-up", Action([@Set($k, "toast"), @Run(test)]), "primary", "A pop-up bottom right", "bell"), Button("Show my sidebar", Action([@Set($k, "sidebar"), @Run(test), @Run(p)]), "secondary", "Turns it on if this world has one", "map"), Button("Test a sound", Action([@Set($k, "sound"), @Run(test)]), "secondary", null, "note_block")], "gold")
+checkTab = Button("Setup check", @Set($tab, "check"), "secondary", "Is everything working?", "comparator")
+lookTab = Button("Look & feel", @Set($tab, "look"), "secondary", "Text size, sidebar, pop-ups", "painting")
+tour = Button(p.tutorial == "done" ? "Tutorial again" : "Start the tutorial", @Open("oui-tutorial"), "secondary", "A short walkthrough", "book")
+done = Button("Done", @Close(), "primary", null, "lime_dye")

@@ -1,0 +1,4 @@
+root = Screen("AI Terminal", [intro, ask, ideas], null, {assistant: true})
+intro = Card("Ask for any UI", [Text("Describe a screen and the AI builds it **live on this wall**, streamed as OpenUI Lang. Click the field, press **T** and type in chat."), Text("Every answer is a real program: buttons, forms and live server data work.", "muted")], "gold")
+ask = Form("prompt", [Input("prompt", "What should I build?", null, {required: true, minLength: 4}, true, "a shop for enchanted books"), Button("Build it", @ToAssistant("Build this UI"), "primary", "Streams the answer onto this wall", "blaze_powder")])
+ideas = Card("Try", [List(["A dashboard of who is online and their health", "A quiz about Minecraft mobs with 3 questions", "A trading post for diamonds and emeralds", "A server rules page with an accept button"])], "muted")

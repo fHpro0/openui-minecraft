@@ -1,0 +1,6 @@
+# A wide announcement strip: an icon, a bold headline and a line of detail. Banner("Double XP weekend", "Until Sunday 20:00", "experience_bottle")
+$headline = "Announcement"
+$detail = ""
+$icon = "bell"
+$tone = "info"
+root = Card($headline, [Item($icon, $detail == "" ? $headline : $detail)], $tone)

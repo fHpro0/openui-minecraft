@@ -1,0 +1,4 @@
+# The name tag over an NPC's head, one per player (so it can show what concerns them). An NPC
+# picks another tag screen with the tag "oui-tag:<screen>", and a rank with "oui-rank:<text>".
+npc = Query("npc", {}, {name: "", role: "", rank: "", icon: ""})
+root = Screen("", [Nameplate(npc.name, npc.role, npc.rank, "", npc.icon)], "tag")

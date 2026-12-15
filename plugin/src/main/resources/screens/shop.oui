@@ -1,0 +1,13 @@
+$item = "diamond_sword"
+$amount = 1
+$coins = 500
+root = Screen("Emerald Shop", [weapons, gear, food, order, buy, back])
+prices = {diamond_sword: 40, elytra: 300, golden_apple: 12, ender_pearl: 6}
+total = $amount * prices[$item]
+weapons = Card("Weapons", [Item("diamond_sword", "Diamond Sword", "Sharp. Very sharp. **40** coins"), Item("bow", "Bow", "**25** coins"), Item("trident", "Trident", "**90** coins"), Item("arrow", "Arrows", "**15** coins for 16", 16), Item("crossbow", "Crossbow", "**30** coins")], "info")
+gear = Card("Gear", [Item("elytra", "Elytra", "Fly away. **300** coins"), Item("netherite_pickaxe", "Netherite Pickaxe", "**120** coins"), Item("ender_pearl", "Ender Pearl", "**6** coins each", 16), Item("totem_of_undying", "Totem", "**250** coins")], "gold")
+food = Card("Food", [Item("golden_apple", "Golden Apple", "**12** coins", 8), Item("cooked_beef", "Steak", "**2** coins", 32), Item("cake", "Cake", "**6** coins"), Item("honey_bottle", "Honey", "**3** coins", 4)], "success")
+order = Card("Your order", [Select("item", "Item", [Option("diamond_sword", "Diamond Sword", "diamond_sword"), Option("elytra", "Elytra", "elytra"), Option("golden_apple", "Golden Apple", "golden_apple"), Option("ender_pearl", "Ender Pearl", "ender_pearl")], $item), Slider("amount", "Amount", 1, 16, 1, $amount), Stat("Total", total + " coins", "gold_ingot", "gold"), Stat("Wallet", $coins + " coins", "emerald", $coins >= total ? "success" : "danger")], "warning")
+buy = Button("Buy for " + total + " coins", $coins >= total ? Action([@Run(give), @Set($coins, $coins - total), @Sound("entity.player.levelup")]) : @Sound("entity.villager.no"), "primary", $coins >= total ? "Goes straight into your inventory" : "Not enough coins", "emerald")
+back = Button("Back to hub", @RunCommand("oui open hub"), "secondary", null, "oak_door")
+give = Mutation("give", {item: $item, count: $amount})

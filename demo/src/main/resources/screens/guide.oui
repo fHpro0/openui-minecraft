@@ -1,0 +1,18 @@
+# Mira, the island guide: a welcome talk, then a quest chain. The game counts the goals and pays
+# rewards through tools (Query sb_profile, Mutation sb_claim / sb_intro).
+$page = 0
+$tip = false
+npc = Query("npc", {}, {name: "Mira", skin: ""})
+p = Query("sb_profile", {}, {intro: true, allDone: false, questNo: 1, questCount: 5, quest: {title: "", icon: "map", story: "", hint: "", praise: "", value: 0, max: 1, reward: 0, done: false}})
+claim = Mutation("sb_claim", {})
+seen = Mutation("sb_intro", {})
+q = p.quest
+intro = ["Oh, a new islander! I am **Mira**. This little rock is yours now: everything you build here stays.", "Up here we live on what the island gives. I will teach you, one task at a time, and pay you for each.", "**Bram** on the dock trades, **Captain Lio** flies you to the hub. Press **F** any time for your island menu. Ready?"]
+text = !p.intro ? intro[$page] : p.allDone ? "You have learned all I can teach. Build, trade, grow: the sky is yours." : q.done ? q.praise : $tip ? q.hint : q.story
+welcome = $page < 2 ? [Button("Go on", @Set($page, $page + 1), "primary")] : [Button("Ready!", Action([@Run(seen), @Run(p)]), "primary", null, "oak_sapling")]
+reward = [Button("Claim " + q.reward + " coins", Action([@Run(claim), @Set($tip, false), @Run(p)]), "primary", null, "emerald")]
+working = [Button("On it!", @Close(), "primary"), $tip ? Button("Got it", @Set($tip, false), "secondary") : Button("How do I do that?", @Set($tip, true), "secondary", null, "book")]
+choices = !p.intro ? welcome : p.allDone ? [Button("Thanks, Mira", @Close(), "primary")] : q.done ? reward : working
+# The quest itself (progress, reward) stays in the island sidebar on the right (island-hud.oui).
+root = Screen("Mira", [talk], "bubble")
+talk = Dialog(npc.name, text, choices, npc.skin)

@@ -1,0 +1,21 @@
+name: OpenUI
+version: '${version}'
+main: dev.oui.paper.OpenUIPlugin
+api-version: '1.21.11'
+folia-supported: true
+libraries:
+  - com.anthropic:anthropic-java:3.16.0
+description: Streams OpenUI Lang onto walls of maps. No client mods, no resource pack.
+commands:
+  oui:
+    description: OpenUI commands
+    usage: /oui <ask|open|play|list|close|settings|tutorial|hud|boards|place|remove|npc|tag|theme|renderer|components|toast|map>
+    permission: openui.use
+permissions:
+  openui.use:
+    default: true
+  openui.admin:
+    default: op
+  openui.teleport:
+    description: The teleport tool (Mutation("teleport", {player})) in screens
+    default: op

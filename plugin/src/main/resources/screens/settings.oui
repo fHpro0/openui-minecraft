@@ -1,0 +1,5 @@
+root = Screen("Profile settings", [intro, form, reset])
+intro = Text("Fields marked * are required. Values are checked before they are sent.", "muted")
+form = Form("profile", [Input("nick", "Nickname", null, {required: true, minLength: 3, maxLength: 16}), Input("email", "E-mail", null, {required: true, email: true}), Input("bio", "About you", null, {maxLength: 200}, true), Checkbox("pvp", "Allow PvP"), Slider("render", "Render distance", 2, 32, 1), Select("lang", "Language", [Option("en", "English"), Option("de", "Deutsch"), Option("fr", "Français")]), save])
+save = Button("Save", @ToAssistant("Save my profile"), "primary")
+reset = Button("Cancel", @Close(), "danger")

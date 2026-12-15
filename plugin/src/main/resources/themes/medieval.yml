@@ -1,0 +1,76 @@
+# Medieval: a notice board in a tavern. Parchment sheets on dark oak, ink-brown strokes, wax-red
+# seals for buttons and gold leaf for what matters; lettering in normal case, lit by a lantern.
+# Only the keys that differ from the default (burn) need to be here.
+
+palette:
+  ink: "#2b1d12"
+  ink2: "#3b2a1a"
+  paper: "#f2e3bd"
+  paper2: "#e0cb97"
+  flame: "#b5462f"
+  ember: "#5a2d1a"
+  gold: "#d9a634"
+  hot: "#ffe9a8"
+  blue: "#5f86b3"
+  green: "#4f7a28"
+  smoke: "#7a6248"
+  ash: "#5a4632"
+
+roles:
+  background: "#4a3320"      # oak boards
+  backgroundTop: "#21160d"
+  backgroundDots: "#3a2818"
+  outline: ink
+  shadowColor: "#1d140c"
+  muted: smoke
+  success: "#3d5e1f"
+  warning: "#8a6414"
+  danger: "#8c2a1c"
+  info: "#35577d"
+  goldText: "#7a5a14"
+  link: "#35577d"
+  goldCard: gold
+  dangerCard: "#c9694f"
+  infoCard: "#8fb0d4"
+  mutedCard: ink2
+  primary: "#8c2a1c"         # sealing wax
+  primaryText: "#f6e7b8"
+  secondary: paper2
+  secondaryText: ink
+  dangerButton: "#5a2d1a"
+  dangerText: "#f6e7b8"
+  hover: gold
+  accent: "#8c2a1c"
+  selected: "#5a2d1a"
+  selectedText: "#f6e7b8"
+  focus: gold
+  title: "#f6e7b8"
+  titleOutline: ink
+  titleShadow: "#8c2a1c"
+  tickerBackground: ink
+  tickerText: "#e0cb97"
+  tooltip: paper
+  tooltipText: ink
+
+background:
+  fadeFrom: 0.0
+  fadeTo: 0.4
+  dots: 4
+
+shape:
+  radius: 3
+  maxRadius: 6
+  stroke: 2
+  shadow: 2
+  wallRadius: 5
+  wallStroke: 3
+  wallShadow: 4
+  titleScale: 3
+  titleExtrude: 2
+  upperCase: false
+
+motifs:
+  ticker: "~ {title} ~ hear ye, hear ye ~"
+  titleIcon: lantern
+  flames: ""
+  burn: false

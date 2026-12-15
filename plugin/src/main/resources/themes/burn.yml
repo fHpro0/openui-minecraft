@@ -1,0 +1,94 @@
+# OpenUI theme: Burn The Chat (the default).
+#
+# Copy this file to make your own theme (e.g. themes/castle.yml) and pick it with
+#   theme: castle      under map-screen in config.yml, or live with /oui theme castle
+# The active theme is hot-reloaded when you save it. Keys can sit in any section; a theme only
+# needs the keys that differ from this one.
+#
+# Colors are "#rrggbb", "#aarrggbb" (with alpha: translucent panels) or the name of another key
+# ("card: paper"), like CSS custom properties. With the display renderer every color is exact;
+# the map renderer snaps to the ~240 map colors (dithering what it lacks).
+
+palette:
+  ink: "#140d0a"
+  ink2: "#2a1a14"
+  paper: "#fff3e1"
+  paper2: "#f6e2c3"
+  flame: "#ff4d1c"
+  ember: "#e2241b"
+  gold: "#ffc531"
+  hot: "#fff06a"
+  blue: "#4d8bff"
+  green: "#6d9930"
+  smoke: "#8c7466"
+  ash: "#5b4a42"
+
+roles:
+  background: ember          # the wall
+  backgroundTop: ink         # fades in from the top
+  backgroundDots: "#a8150f"  # dot pattern on the wall (maps)
+  outline: ink               # every stroke
+  shadowColor: ink           # hard offset shadows
+  card: paper
+  cardText: ink
+  tile: paper2               # stat tiles, nested cards, table stripes
+  muted: smoke
+  field: paper               # input boxes, chips, switches
+  fieldText: ink
+  heading: ink
+  success: "#435e1d"
+  warning: "#a0721f"
+  danger: "#a8150f"
+  info: "#345ab4"
+  goldText: "#835d19"
+  link: "#2c4199"
+  goldCard: gold             # Card tone "gold" / "danger" / "info" / "muted"
+  dangerCard: flame
+  infoCard: blue
+  mutedCard: ink2
+  onDark: paper              # text on dark (or translucent) cards
+  mutedOnDark: paper2
+  primary: gold              # primary buttons, switches that are on
+  primaryText: ink
+  secondary: paper
+  secondaryText: ink
+  dangerButton: flame
+  dangerText: ink
+  hover: hot                 # what the cursor is on
+  accent: flame              # bullets, slider fill, streaming caret
+  selected: ink              # the chosen chip of a Select
+  selectedText: paper
+  focus: gold                # ring around the field you type into (in chat)
+  title: paper               # sticker lettering of the screen title
+  titleOutline: ink
+  titleShadow: ember
+  tickerBackground: ink
+  tickerText: gold
+  tooltip: paper
+  tooltipText: ink
+
+background:
+  fadeFrom: 0.18             # top fraction in backgroundTop
+  fadeTo: 0.55               # where the fade to background ends
+  dots: 6                    # dot pattern every n pixels, 0 for none
+  grid: 0                    # grid lines every n pixels (blueprint look), 0 for none
+  gridColor: "#30ffffff"
+
+shape:
+  radius: 7
+  stroke: 2
+  shadow: 3
+  wallRadius: 14
+  wallStroke: 3
+  wallShadow: 6
+  titleScale: 3
+  titleExtrude: 3
+  headingScale: 2
+  upperCase: true
+
+motifs:
+  ticker: "BURN THE CHAT ✦ {title} ✦ OPENUI LANG ✦"   # "" for none
+  titleIcon: fire            # animated block beside the title, "" for none
+  flames: fire               # blocks burning along the bottom, behind the cards; "" for none
+  flamesSize: 56
+  burn: true                 # walls flare up when they open and burn away when they close

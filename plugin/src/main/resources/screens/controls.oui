@@ -1,0 +1,5 @@
+root = Screen("Game Settings", [general, video, apply, reset])
+general = Card("General", [Form("prefs", [Checkbox("pvp", "Allow PvP"), Checkbox("music", "Music", true), Select("lang", "Language", [Option("en", "English"), Option("de", "Deutsch"), Option("fr", "Francais")]), Input("nick", "Nickname", null, {required: true, minLength: 3})])], "info")
+video = Card("Video", [Form("video", [Slider("render", "Render distance", 2, 32, 1, 12), Slider("fov", "Field of view", 30, 110, 5, 70)]), Progress("Shader cache", 72, 100, "success")], "gold")
+apply = Button("Apply", @RunCommand("say applied"), "primary", "Save these settings")
+reset = Button("Reset", @Close(), "danger", "Discard changes")

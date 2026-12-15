@@ -1,0 +1,82 @@
+# Blueprint: a translucent glass board with a grid, brass accents and thin light outlines, the
+# look of a quest book drawn on drafting paper. The world shows through the wall (display
+# renderer; on maps the panels are solid).
+
+palette:
+  ink: "#0b1d33"
+  ink2: "#16324f"
+  paper: "#eaf3ff"
+  paper2: "#b8d2ef"
+  flame: "#ff9b3d"
+  ember: "#1d4a7a"
+  gold: "#e8c069"
+  hot: "#fff1b8"
+  blue: "#62b8ff"
+  green: "#7fd18b"
+  smoke: "#86a5c6"
+  ash: "#3a5878"
+
+roles:
+  background: "#b81d4a7a"
+  backgroundTop: "#c80d2440"
+  outline: "#d8cfe6ff"
+  shadowColor: "#00000000"
+  card: "#8c0b1d33"
+  cardText: paper
+  tile: "#aa0b1d33"
+  field: "#99081a30"
+  fieldText: paper
+  heading: paper
+  muted: smoke
+  success: green
+  warning: gold
+  danger: "#ff7a6b"
+  info: blue
+  goldText: gold
+  link: blue
+  goldCard: "#b0806020"
+  dangerCard: "#b0701a1a"
+  infoCard: "#a01a4f86"
+  mutedCard: "#8016324f"
+  primary: gold
+  primaryText: ink
+  secondary: "#55eaf3ff"
+  secondaryText: paper
+  dangerButton: flame
+  dangerText: ink
+  hover: "#ffeaf3ff"
+  accent: gold
+  selected: gold
+  selectedText: ink
+  focus: gold
+  title: paper
+  titleOutline: "#00000000"
+  titleShadow: "#00000000"
+  tickerBackground: "#cc0b1d33"
+  tickerText: gold
+  tooltip: "#ee0b1d33"
+  tooltipText: paper
+
+background:
+  fadeFrom: 0.0
+  fadeTo: 1.0
+  dots: 0
+  grid: 16
+  gridColor: "#33cfe6ff"
+
+shape:
+  radius: 2
+  stroke: 1
+  shadow: 0
+  wallRadius: 4
+  wallStroke: 2
+  wallShadow: 0
+  titleScale: 2
+  titleExtrude: 0
+  upperCase: true
+
+motifs:
+  ticker: "{title} ✦ OPENUI LANG ✦"
+  titleIcon: beacon
+  flames: ""
+  burn: false
